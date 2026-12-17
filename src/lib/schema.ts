@@ -115,6 +115,7 @@ export const connectionOptions = (url: string): postgres.Options<Record<string, 
   prepare: false,
   onnotice: () => {},
   max: 5,
+  max_pipeline: 1, // Supabase's transaction pooler stalls when several queries are pipelined on one connection
   idle_timeout: 20,
   ssl: /@(localhost|127\.0\.0\.1)[:/]/.test(url) ? false : "require",
   types: { bigint: { to: 20, from: [20], serialize: (n: number) => String(n), parse: (s: string) => Number(s) } },
